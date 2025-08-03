@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Celular do Alexander</title>
+  <style>
+    body { margin:0; padding:0; background:black; color:#33FF33; font-family: monospace; }
+    .screen { width:360px; height:640px; margin:20px auto; border:2px solid #33FF33; position:relative; }
+    .icons { display:grid; grid-template-columns:repeat(3,1fr); padding:10px; gap:10px; }
+    .icon { text-align:center; cursor:pointer; }
+    .icon:hover { color:#fff; }
+    .content { display:none; padding:20px; overflow-y:auto; height:580px; }
+    .back { position:absolute; top:5px; left:5px; cursor:pointer; color:#33FF33; }
+  </style>
+</head>
+<body>
+  <div class="screen" id="home">
+    <div class="icons">
+      <div class="icon" onclick="openApp('whatsapp')">📱 WhatsApp</div>
+      <div class="icon" onclick="openApp('email')">📧 E‑mail</div>
+      <div class="icon" onclick="openApp('galeria')">🖼️ Galeria</div>
+      <div class="icon" onclick="openApp('notas')">📝 Notas</div>
+      <div class="icon" onclick="openApp('arquivos')">📁 Arquivos</div>
+    </div>
+  </div>
+
+  <div class="screen content" id="whatsapp">
+    <div class="back" onclick="goHome()">← Home</div>
+    <h2>WhatsApp</h2>
+    <h3>Sofia (irmã)</h3>
+    <p><em>20/07/2025 • 22:15</em><br>
+    "Amanhã é o dia, Alexander… você sabe o que fez?"</p>
+    <h3>Psiquiatra</h3>
+    <p><em>21/07/2025 • 14:05</em><br>
+    "Revo‑03 continua aparecendo nos seus sonhos?"</p>
+    <h3>Número desconhecido</h3>
+    <p><em>22/07/2025 • 18:42</em><br>
+    "Ele sabe que você está próximo. Não confie em mais ninguém."</p>
+    <h3>Entregador de pizza</h3>
+    <p><em>23/07/2025 • 20:12</em><br>
+    "Pizza entregue na REVO‑code 47. Não viu ninguém saindo."</p>
+  </div>
+
+  <div class="screen content" id="email">
+    <div class="back" onclick="goHome()">← Home</div>
+    <h2>E‑mail</h2>
+    <p><em>Assunto:</em> REVO‑03 CONFIDENCIAL<br>
+       <em>De:</em> alexander@segredo.com</p>
+    <p>“Os arquivos já estão na nuvem. Não posso apagar. Eles vêm em 3 partes...”</p>
+  </div>
+
+  <div class="screen content" id="galeria">
+    <div class="back" onclick="goHome()">← Home</div>
+    <h2>Galeria</h2>
+    <p>Imagem 01: mapa com glitch<br>
+       Imagem 02: print de conversa<br>
+       Imagem 03: selfie com sombra suspeita</p>
+  </div>
+
+  <div class="screen content" id="notas">
+    <div class="back" onclick="goHome()">← Home</div>
+    <h2>Notas</h2>
+    <p>“REVO‑03 é a chave. Ele não sabe o que aconteceu naquela noite.”<br>
+       “Procure a senha 4729‑X na pasta MEMÓRIA_01.”</p>
+  </div>
+
+  <div class="screen content" id="arquivos">
+    <div class="back" onclick="goHome()">← Home</div>
+    <h2>Arquivos</h2>
+    <p>MEMÓRIAS_01.pdf<br>
+       RELATÓRIO_REVO-03.docx (último acesso: 21‑07‑2025)</p>
+  </div>
+
+  <script>
+    function openApp(id) {
+      document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+    function goHome() {
+      document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+      document.getElementById('home').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
